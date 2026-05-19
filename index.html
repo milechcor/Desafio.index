@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafío Técnico Web</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+min-height:100vh;
+padding:40px;
+color:white;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+font-size:2.5rem;
+}
+
+.subtitulo{
+text-align:center;
+margin-bottom:40px;
+color:#cbd5e1;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+color:#1e293b;
+padding:30px;
+border-radius:20px;
+box-shadow:
+0 10px 25px rgba(0,0,0,.3);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+margin-bottom:20px;
+color:#0f172a;
+border-left:8px solid #06b6d4;
+padding-left:12px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-bottom:8px;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:2px solid #cbd5e1;
+font-size:16px;
+outline:none;
+transition:.3s;
+}
+
+input:focus{
+border-color:#06b6d4;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+margin-top:15px;
+
+background:linear-gradient(
+45deg,
+#06b6d4,
+#3b82f6
+);
+
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.resultado{
+margin-top:20px;
+padding:20px;
+border-radius:15px;
+background:#f1f5f9;
+font-size:18px;
+font-weight:bold;
+text-align:center;
+display:none;
+color:#0f172a;
+border-left:6px solid #f97316;
+}
+
+footer{
+margin-top:50px;
+text-align:center;
+color:#cbd5e1;
+}
+
+@media(max-width:500px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+body{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Desafío Técnico Web</h1>
+<p class="subtitulo">
+Simuladores Interactivos con JavaScript
+</p>
+
+<div class="grid">
+
+<!-- EJERCICIO 1 -->
+
+<div class="card">
+
+<h2>🌡 Simulador de Transferencia de Calor</h2>
+
+<div class="form-group">
+<label>Temperatura inicial (T0)</label>
+<input type="number" id="t0" value="120">
+</div>
+
+<div class="form-group">
+<label>Temperatura entorno (Ts)</label>
+<input type="number" id="ts" value="38">
+</div>
+
+<div class="form-group">
+<label>Constante (k)</label>
+<input type="number" id="k" step="0.01" value="0.45">
+</div>
+
+<div class="form-group">
+<label>Tiempo en horas (t)</label>
+<input type="number" id="tiempo" value="3">
+</div>
+
+<button onclick="calcularTemperatura()">
+Calcular temperatura
+</button>
+
+<div id="resultadoTemp"
+class="resultado"></div>
+
+</div>
+
+
+
+<!-- EJERCICIO 2 -->
+
+<div class="card">
+
+<h2>🎲 Calculadora de Combinaciones</h2>
+
+<div class="form-group">
+<label>Grupo 1 (n1)</label>
+<input type="number" id="n1" value="59">
+</div>
+
+<div class="form-group">
+<label>Grupo 1 (r1)</label>
+<input type="number" id="r1" value="5">
+</div>
+
+<div class="form-group">
+<label>Grupo 2 (n2)</label>
+<input type="number" id="n2" value="35">
+</div>
+
+<div class="form-group">
+<label>Grupo 2 (r2)</label>
+<input type="number" id="r2" value="1">
+</div>
+
+<button onclick="calcularCombinaciones()">
+Calcular combinaciones
+</button>
+
+<div id="resultadoComb"
+class="resultado"></div>
+
+</div>
+
+</div>
+
+<footer>
+Desarrollado con HTML5 + CSS + JavaScript
+</footer>
+
+</div>
+
+<script>
+
+function calcularTemperatura(){
+
+let T0=
+parseFloat(
+document.getElementById("t0").value
+);
+
+let Ts=
+parseFloat(
+document.getElementById("ts").value
+);
+
+let k=
+parseFloat(
+document.getElementById("k").value
+);
+
+let t=
+parseFloat(
+document.getElementById("tiempo").value
+);
+
+
+if(
+isNaN(T0)||
+isNaN(Ts)||
+isNaN(k)||
+isNaN(t)
+){
+
+alert("Ingrese todos los valores");
+return;
+
+}
+
+let T =
+Ts + (T0-Ts) *
+Math.exp(-k*t);
+
+T=Math.round(T);
+
+let resultado=
+document.getElementById(
+"resultadoTemp"
+);
+
+resultado.style.display="block";
+
+resultado.innerHTML=
+`Temperatura final: ${T} °C`;
+
+}
+
+
+
+
+function factorial(n){
+
+let resultado=1;
+
+for(let i=1;i<=n;i++){
+
+resultado*=i;
+
+}
+
+return resultado;
+
+}
+
+
+
+function combinacion(n,r){
+
+return factorial(n)/
+(
+factorial(r)*
+factorial(n-r)
+);
+
+}
+
+
+
+function calcularCombinaciones(){
+
+let n1=
+parseInt(
+document.getElementById("n1").value
+);
+
+let r1=
+parseInt(
+document.getElementById("r1").value
+);
+
+let n2=
+parseInt(
+document.getElementById("n2").value
+);
+
+let r2=
+parseInt(
+document.getElementById("r2").value
+);
+
+
+if(
+r1>n1 ||
+r2>n2
+){
+
+alert(
+"r no puede ser mayor que n"
+);
+
+return;
+
+}
+
+let grupo1=
+combinacion(n1,r1);
+
+let grupo2=
+combinacion(n2,r2);
+
+let total=
+grupo1*grupo2;
+
+
+let resultado=
+document.getElementById(
+"resultadoComb"
+);
+
+resultado.style.display=
+"block";
+
+resultado.innerHTML=
+`
+Total combinaciones:
+<br><br>
+${total.toLocaleString()}
+`;
+
+}
+
+</script>
+
+</body>
+</html>
